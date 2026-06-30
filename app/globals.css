@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --surface: #0a0b0d;
+  --surface-light: #121316;
+  --surface-lighter: #1c1d21;
+  --surface-hover: #242529;
+  --text-primary: #edeae3;
+  --text-secondary: #8a8580;
+  --text-tertiary: #5a5550;
+  --accent: #d97b3f;
+  --accent-hover: #e5894d;
+  --accent-teal: #5b8c85;
+  --accent-teal-hover: #6b9c95;
+  --border: #1c1d21;
+  --border-subtle: #141517;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+}
+
+/* Upload Zone */
+.upload-zone {
+  border: 2px dashed var(--surface-lighter);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: linear-gradient(135deg, var(--surface) 0%, var(--surface-light) 100%);
+}
+
+.upload-zone:hover {
+  border-color: var(--text-tertiary);
+  background: linear-gradient(135deg, var(--surface-light) 0%, var(--surface-lighter) 100%);
+}
+
+.upload-zone.drag-over {
+  border-color: var(--accent);
+  background: linear-gradient(135deg, rgba(217, 123, 63, 0.05) 0%, rgba(217, 123, 63, 0.02) 100%);
+  box-shadow: 0 0 40px rgba(217, 123, 63, 0.1);
+}
+
+/* Evidence Cards */
+.evidence-card {
+  background-color: var(--surface-light);
+  border: 1px solid var(--border);
+  transition: all 0.2s ease;
+}
+
+.evidence-card:hover {
+  border-color: var(--surface-lighter);
+  background-color: var(--surface-hover);
+}
+
+/* Confidence Colors */
+.confidence-exact { color: var(--accent); }
+.confidence-high { color: var(--accent); }
+.confidence-medium { color: #c9a227; }
+.confidence-low { color: var(--accent-teal); }
+.confidence-unknown { color: var(--text-secondary); }
+
+/* Investigation Timeline */
+.stage-item {
+  transition: all 0.3s ease;
+}
+
+.stage-item.stage-active {
+  background: linear-gradient(90deg, rgba(217, 123, 63, 0.05) 0%, transparent 100%);
+}
+
+/* Scrollbar */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--surface-lighter);
+  border-radius: 2px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-slideIn {
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+/* Map Marker Pulse */
+.custom-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Selection Ring */
+.ring-1 {
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+/* Focus States */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Smooth Transitions */
+* {
+  transition-property: background-color, border-color, color, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: ease;
+}
+
+/* Override for animations that need different timing */
+.animate-fadeIn,
+.animate-slideIn,
+.upload-zone,
+.stage-item {
+  transition: none;
+}
+
+/* Typography Refinement */
+.font-display {
+  letter-spacing: -0.02em;
+}
+
+/* Subtle Grid Pattern Background */
+.bg-surface {
+  background-color: var(--surface);
+  background-image: 
+    radial-gradient(circle at 1px 1px, var(--surface-lighter) 1px, transparent 0);
+  background-size: 40px 40px;
+}
